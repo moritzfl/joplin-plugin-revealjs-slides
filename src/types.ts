@@ -1,4 +1,10 @@
 
+export enum TextAlignment {
+	Center = 'center',
+	Left = 'left',
+	Right = 'right',
+}
+
 export enum SlideNumbersMode {
 	None = 'unset',
 	Current = 'c',
@@ -22,6 +28,11 @@ export interface PresentationSettings {
 	slideNumbers: SlideNumbersMode;
 	theme: PresentationTheme;
 	printView: boolean;
+	disableHeadingTextTransform: boolean;
+	textAlignment: TextAlignment;
+	headingAlignment: TextAlignment;
+	hideResourceIcons: boolean;
+	hideMediaPlayerLinks: boolean;
 }
 
 export interface ShowCloseButtonRequest {

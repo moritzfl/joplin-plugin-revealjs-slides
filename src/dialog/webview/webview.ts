@@ -21,7 +21,7 @@ declare global {
 }
 
 import localization from '../../localization';
-import { InitialDataRequest, PresentationSettings, PresentationTheme, SlideNumbersMode, WebViewMessage, WebViewMessageResponse } from '../../types';
+import { InitialDataRequest, PresentationSettings, PresentationTheme, SlideNumbersMode, TextAlignment, WebViewMessage, WebViewMessageResponse } from '../../types';
 
 import Reveal from 'reveal.js';
 const RevealSearch = require('reveal.js/plugin/search/search.esm.js').default;
@@ -375,6 +375,33 @@ document.addEventListener('keydown', (event) => {
 const loadedMessage: InitialDataRequest = {
 	type: 'getInitialData',
 };
+const buildCustomStyles = (settings: PresentationSettings): string => {
+	const rules: string[] = [];
+
+	if (settings.disableHeadingTextTransform) {
+		rules.push('.reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6 { text-transform: none !important; }');
+	}
+	if (settings.textAlignment && settings.textAlignment !== TextAlignment.Center) {
+		rules.push(`.reveal p, .reveal li { text-align: ${settings.textAlignment}; }`);
+	}
+	if (settings.headingAlignment && settings.headingAlignment !== TextAlignment.Center) {
+		rules.push(`.reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6 { text-align: ${settings.headingAlignment}; }`);
+	}
+	if (settings.hideResourceIcons) {
+		rules.push('.reveal a[data-resource-id] .resource-icon { display: none !important; }');
+	}
+	if (settings.hideMediaPlayerLinks) {
+		rules.push([
+			'.reveal a[data-resource-id][type^="audio/"]:has(+ audio.media-player),',
+			'.reveal a[data-resource-id][type^="video/"]:has(+ video.media-player),',
+			'.reveal a[data-resource-id][type="application/pdf"]:has(+ object.media-player.media-pdf) { display: none !important; }',
+		].join('\n'));
+		rules.push('@media print { a[title^="_resources"] { display: none !important; } }');
+	}
+
+	return rules.join('\n');
+};
+
 webviewApi.postMessage(loadedMessage).then(async (result: WebViewMessageResponse) => {
 	if (result?.type === 'initialDataResponse') {
 		const revealElements = initializeRevealElements(result.initialData ?? 'no initial data', result.settings);
@@ -382,6 +409,13 @@ webviewApi.postMessage(loadedMessage).then(async (result: WebViewMessageResponse
 
 		if (result.settings.scrollsOverflow) {
 			document.body.classList.add('allowSlidesOverflow');
+		}
+
+		const customStyles = buildCustomStyles(result.settings);
+		if (customStyles) {
+			const styleEl = document.createElement('style');
+			styleEl.textContent = customStyles;
+			document.head.appendChild(styleEl);
 		}
 
 		if (result.initialSlideHash) {

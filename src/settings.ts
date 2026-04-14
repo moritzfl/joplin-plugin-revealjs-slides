@@ -2,7 +2,7 @@ import joplin from "api";
 import localization from "./localization";
 import { SettingItemType, SettingStorage, ToolbarButtonLocation } from "api/types";
 import type PresentationDialog from "./dialog/PresentationDialog";
-import { PresentationSettings, PresentationTheme, SlideNumbersMode } from "./types";
+import { PresentationSettings, PresentationTheme, SlideNumbersMode, TextAlignment } from "./types";
 
 const showSlidesOverflowKey = 'show-slides-overflow-y';
 const showSpeakerNotesKey = 'show-speaker-notes-on-slides';
@@ -11,6 +11,11 @@ const toolbarButtonLocationKey = 'toolbar-button-location';
 const presentationThemeKey = 'presentation-theme-key';
 const showSlideNumbersKey = 'slide-numbers-mode';
 const rememberSlideshowPositionKey = 'remember-slideshow-position';
+const disableHeadingTextTransformKey = 'disable-heading-text-transform';
+const textAlignmentKey = 'text-alignment';
+const headingAlignmentKey = 'heading-alignment';
+const hideResourceIconsKey = 'hide-resource-icons';
+const hideMediaPlayerLinksKey = 'hide-media-player-links';
 
 export const getSettings = async (): Promise<PresentationSettings> => {
 	return {
@@ -19,6 +24,11 @@ export const getSettings = async (): Promise<PresentationSettings> => {
 		theme: await joplin.settings.value(presentationThemeKey) || PresentationTheme.MatchJoplin,
 		slideNumbers: await joplin.settings.value(showSlideNumbersKey),
 		printView: false,
+		disableHeadingTextTransform: await joplin.settings.value(disableHeadingTextTransformKey) ?? false,
+		textAlignment: await joplin.settings.value(textAlignmentKey) || TextAlignment.Center,
+		headingAlignment: await joplin.settings.value(headingAlignmentKey) || TextAlignment.Center,
+		hideResourceIcons: await joplin.settings.value(hideResourceIconsKey) ?? false,
+		hideMediaPlayerLinks: await joplin.settings.value(hideMediaPlayerLinksKey) ?? false,
 	};
 };
 
@@ -107,6 +117,59 @@ export const registerAndApplySettings = async (presentationDialog: PresentationD
 				[SlideNumbersMode.Current]: localization.slideNumbers__current,
 				[SlideNumbersMode.CurrentAndTotal]: localization.slideNumbers__currentAndTotal,
 			},
+		},
+		[disableHeadingTextTransformKey]: {
+			public: true,
+			section: sectionName,
+			label: localization.disableHeadingTextTransformSetting,
+			type: SettingItemType.Bool,
+			storage: SettingStorage.File,
+			value: false,
+		},
+		[textAlignmentKey]: {
+			public: true,
+			section: sectionName,
+			label: localization.textAlignmentSetting,
+			type: SettingItemType.String,
+			isEnum: true,
+			storage: SettingStorage.File,
+			value: TextAlignment.Center,
+			options: {
+				[TextAlignment.Center]: localization.textAlignment__center,
+				[TextAlignment.Left]: localization.textAlignment__left,
+				[TextAlignment.Right]: localization.textAlignment__right,
+			},
+		},
+		[headingAlignmentKey]: {
+			public: true,
+			section: sectionName,
+			label: localization.headingAlignmentSetting,
+			type: SettingItemType.String,
+			isEnum: true,
+			storage: SettingStorage.File,
+			value: TextAlignment.Center,
+			options: {
+				[TextAlignment.Center]: localization.textAlignment__center,
+				[TextAlignment.Left]: localization.textAlignment__left,
+				[TextAlignment.Right]: localization.textAlignment__right,
+			},
+		},
+		[hideResourceIconsKey]: {
+			public: true,
+			section: sectionName,
+			label: localization.hideResourceIconsSetting,
+			type: SettingItemType.Bool,
+			storage: SettingStorage.File,
+			value: false,
+		},
+		[hideMediaPlayerLinksKey]: {
+			public: true,
+			section: sectionName,
+			label: localization.hideMediaPlayerLinksSetting,
+			description: localization.hideMediaPlayerLinksSetting__description,
+			type: SettingItemType.Bool,
+			storage: SettingStorage.File,
+			value: false,
 		},
 		[hideToolbarButton]: {
 			public: true,

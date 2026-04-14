@@ -43,6 +43,16 @@ interface AppLocalization {
 	slideNumbers__none: string;
 	slideNumbers__current: string;
 	slideNumbers__currentAndTotal: string;
+
+	disableHeadingTextTransformSetting: string;
+	textAlignmentSetting: string;
+	textAlignment__center: string;
+	textAlignment__left: string;
+	textAlignment__right: string;
+	headingAlignmentSetting: string;
+	hideResourceIconsSetting: string;
+	hideMediaPlayerLinksSetting: string;
+	hideMediaPlayerLinksSetting__description: string;
 }
 
 const defaultStrings: AppLocalization = {
@@ -99,6 +109,16 @@ const defaultStrings: AppLocalization = {
 	slideNumbers__none: 'No',
 	slideNumbers__current: 'Current slide number',
 	slideNumbers__currentAndTotal: 'Current and total',
+
+	disableHeadingTextTransformSetting: 'Disable uppercase headings',
+	textAlignmentSetting: 'Text alignment for paragraphs and list items',
+	headingAlignmentSetting: 'Text alignment for headings',
+	textAlignment__center: 'Center (default)',
+	textAlignment__left: 'Left',
+	textAlignment__right: 'Right',
+	hideResourceIconsSetting: 'Hide file icons on resource links',
+	hideMediaPlayerLinksSetting: 'Hide links next to embedded media',
+	hideMediaPlayerLinksSetting__description: 'Hides redundant links next to embedded audio, video, and PDF players. Also hides resource links when printing.',
 };
 
 const localizations: Record<string, AppLocalization> = {
