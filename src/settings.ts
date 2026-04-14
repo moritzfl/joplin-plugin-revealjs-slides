@@ -51,6 +51,7 @@ export const registerAndApplySettings = async (presentationDialog: PresentationD
 
 	// Editor fullscreen setting
 	await joplin.settings.registerSettings({
+		// --- Appearance ---
 		[presentationThemeKey]: {
 			public: true,
 			section: sectionName,
@@ -75,6 +76,49 @@ export const registerAndApplySettings = async (presentationDialog: PresentationD
 				// [PresentationTheme.Solarized]: localization.theme__solarized,
 			},
 		},
+		[disableHeadingTextTransformKey]: {
+			public: true,
+			section: sectionName,
+
+			label: localization.disableHeadingTextTransformSetting,
+			description: localization.disableHeadingTextTransformSetting__description,
+			type: SettingItemType.Bool,
+			storage: SettingStorage.File,
+			value: false,
+		},
+		[headingAlignmentKey]: {
+			public: true,
+			section: sectionName,
+
+			label: localization.headingAlignmentSetting,
+			description: localization.headingAlignmentSetting__description,
+			type: SettingItemType.String,
+			isEnum: true,
+			storage: SettingStorage.File,
+			value: TextAlignment.Center,
+			options: {
+				[TextAlignment.Center]: localization.textAlignment__center,
+				[TextAlignment.Left]: localization.textAlignment__left,
+				[TextAlignment.Right]: localization.textAlignment__right,
+			},
+		},
+		[textAlignmentKey]: {
+			public: true,
+			section: sectionName,
+
+			label: localization.textAlignmentSetting,
+			description: localization.textAlignmentSetting__description,
+			type: SettingItemType.String,
+			isEnum: true,
+			storage: SettingStorage.File,
+			value: TextAlignment.Center,
+			options: {
+				[TextAlignment.Center]: localization.textAlignment__center,
+				[TextAlignment.Left]: localization.textAlignment__left,
+				[TextAlignment.Right]: localization.textAlignment__right,
+			},
+		},
+		// --- Slide behavior ---
 		[rememberSlideshowPositionKey]: {
 			public: true,
 			section: sectionName,
@@ -89,7 +133,7 @@ export const registerAndApplySettings = async (presentationDialog: PresentationD
 			section: sectionName,
 
 			label: localization.showSlidesOverflowSetting,
-
+			description: localization.showSlidesOverflowSetting__description,
 			type: SettingItemType.Bool,
 			value: true,
 		},
@@ -98,7 +142,7 @@ export const registerAndApplySettings = async (presentationDialog: PresentationD
 			section: sectionName,
 
 			label: localization.showSpeakerNotesSetting,
-
+			description: localization.showSpeakerNotesSetting__description,
 			type: SettingItemType.Bool,
 			value: false,
 		},
@@ -107,7 +151,7 @@ export const registerAndApplySettings = async (presentationDialog: PresentationD
 			section: sectionName,
 
 			label: localization.showSlideNumbers,
-
+			description: localization.showSlideNumbers__description,
 			type: SettingItemType.String,
 			isEnum: true,
 			storage: SettingStorage.File,
@@ -118,46 +162,12 @@ export const registerAndApplySettings = async (presentationDialog: PresentationD
 				[SlideNumbersMode.CurrentAndTotal]: localization.slideNumbers__currentAndTotal,
 			},
 		},
-		[disableHeadingTextTransformKey]: {
-			public: true,
-			section: sectionName,
-			label: localization.disableHeadingTextTransformSetting,
-			type: SettingItemType.Bool,
-			storage: SettingStorage.File,
-			value: false,
-		},
-		[textAlignmentKey]: {
-			public: true,
-			section: sectionName,
-			label: localization.textAlignmentSetting,
-			type: SettingItemType.String,
-			isEnum: true,
-			storage: SettingStorage.File,
-			value: TextAlignment.Center,
-			options: {
-				[TextAlignment.Center]: localization.textAlignment__center,
-				[TextAlignment.Left]: localization.textAlignment__left,
-				[TextAlignment.Right]: localization.textAlignment__right,
-			},
-		},
-		[headingAlignmentKey]: {
-			public: true,
-			section: sectionName,
-			label: localization.headingAlignmentSetting,
-			type: SettingItemType.String,
-			isEnum: true,
-			storage: SettingStorage.File,
-			value: TextAlignment.Center,
-			options: {
-				[TextAlignment.Center]: localization.textAlignment__center,
-				[TextAlignment.Left]: localization.textAlignment__left,
-				[TextAlignment.Right]: localization.textAlignment__right,
-			},
-		},
+		// --- Content visibility ---
 		[hideResourceIconsKey]: {
 			public: true,
 			section: sectionName,
 			label: localization.hideResourceIconsSetting,
+			description: localization.hideResourceIconsSetting__description,
 			type: SettingItemType.Bool,
 			storage: SettingStorage.File,
 			value: false,
@@ -171,11 +181,14 @@ export const registerAndApplySettings = async (presentationDialog: PresentationD
 			storage: SettingStorage.File,
 			value: false,
 		},
+		// --- Advanced ---
 		[hideToolbarButton]: {
 			public: true,
 			advanced: true,
 			section: sectionName,
+
 			label: localization.hideToolbarButtonSetting,
+			description: localization.hideToolbarButtonSetting__description,
 			type: SettingItemType.Bool,
 			value: false,
 		},
@@ -183,7 +196,9 @@ export const registerAndApplySettings = async (presentationDialog: PresentationD
 			public: true,
 			advanced: true,
 			section: sectionName,
+
 			label: localization.toolbarButtonLocationSetting,
+			description: localization.toolbarButtonLocationSetting__description,
 			value: ToolbarButtonLocation.NoteToolbar,
 			type: SettingItemType.String,
 			isEnum: true,
@@ -191,7 +206,7 @@ export const registerAndApplySettings = async (presentationDialog: PresentationD
 				[ToolbarButtonLocation.EditorToolbar]: localization.toolbarButtonLocationSetting__editor,
 				[ToolbarButtonLocation.NoteToolbar]: localization.toolbarButtonLocationSetting__note,
 			},
-		}
+		},
 	});
 
 	await joplin.settings.onChange(_event => {

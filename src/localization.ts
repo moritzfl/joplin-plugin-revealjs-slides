@@ -20,11 +20,15 @@ interface AppLocalization {
 
 	settingsPaneDescription: string;
 	showSlidesOverflowSetting: string;
+	showSlidesOverflowSetting__description: string;
 	hideToolbarButtonSetting: string;
+	hideToolbarButtonSetting__description: string;
 	toolbarButtonLocationSetting__note: string;
 	toolbarButtonLocationSetting__editor: string;
 	toolbarButtonLocationSetting: string;
+	toolbarButtonLocationSetting__description: string;
 	showSpeakerNotesSetting: string;
+	showSpeakerNotesSetting__description: string;
 	rememberSlideshowPositionSetting: string;
 	rememberSlideshowPositionSetting__description: string;
 
@@ -40,17 +44,22 @@ interface AppLocalization {
 	theme__darkRed: string;
 
 	showSlideNumbers: string;
+	showSlideNumbers__description: string;
 	slideNumbers__none: string;
 	slideNumbers__current: string;
 	slideNumbers__currentAndTotal: string;
 
 	disableHeadingTextTransformSetting: string;
+	disableHeadingTextTransformSetting__description: string;
 	textAlignmentSetting: string;
+	textAlignmentSetting__description: string;
 	textAlignment__center: string;
 	textAlignment__left: string;
 	textAlignment__right: string;
 	headingAlignmentSetting: string;
+	headingAlignmentSetting__description: string;
 	hideResourceIconsSetting: string;
+	hideResourceIconsSetting__description: string;
 	hideMediaPlayerLinksSetting: string;
 	hideMediaPlayerLinksSetting__description: string;
 }
@@ -82,12 +91,16 @@ const defaultStrings: AppLocalization = {
 	settingsPaneDescription: 'Settings for RevealJS Integration. ' +
 		'If a presentation is ongoing, it may need to be closed and re-opened ' +
 		'for these settings to take effect.',
-	hideToolbarButtonSetting: 'Hide slideshow button (requires restart)',
-	toolbarButtonLocationSetting: 'Slideshow button location (requires restart)',
+	hideToolbarButtonSetting: 'Hide slideshow button',
+	hideToolbarButtonSetting__description: 'Removes the slideshow button from the toolbar. Requires a restart to take effect.',
+	toolbarButtonLocationSetting: 'Slideshow button location',
+	toolbarButtonLocationSetting__description: 'Choose whether the slideshow button appears in the note toolbar or the editor toolbar. Requires a restart to take effect.',
 	toolbarButtonLocationSetting__note: 'Note toolbar',
 	toolbarButtonLocationSetting__editor: 'Editor toolbar',
 	showSlidesOverflowSetting: 'Allow scrolling large slides',
-	showSpeakerNotesSetting: 'Show speaker notes (if any)',
+	showSlidesOverflowSetting__description: 'When a slide\'s content is taller than the visible area, allow scrolling to reveal the rest.',
+	showSpeakerNotesSetting: 'Show speaker notes',
+	showSpeakerNotesSetting__description: 'Displays speaker notes beneath each slide during the presentation. Add speaker notes to a slide by placing text in a note block at the end of that slide\'s section.',
 	rememberSlideshowPositionSetting: 'Remember position in slideshow',
 	rememberSlideshowPositionSetting__description:
 		'For each note, saves the last open slide and navigates to it when starting a slideshow. This position syncs across devices.',
@@ -106,17 +119,22 @@ const defaultStrings: AppLocalization = {
 
 
 	showSlideNumbers: 'Show slide numbers',
+	showSlideNumbers__description: 'Displays a slide counter in the bottom-right corner of each slide.',
 	slideNumbers__none: 'No',
 	slideNumbers__current: 'Current slide number',
 	slideNumbers__currentAndTotal: 'Current and total',
 
 	disableHeadingTextTransformSetting: 'Disable uppercase headings',
+	disableHeadingTextTransformSetting__description: 'By default, RevealJS displays headings in uppercase. Enable this to preserve the original capitalisation from your note.',
 	textAlignmentSetting: 'Text alignment for paragraphs and list items',
+	textAlignmentSetting__description: 'Controls the horizontal alignment of paragraphs and list items on each slide.',
 	headingAlignmentSetting: 'Text alignment for headings',
+	headingAlignmentSetting__description: 'Controls the horizontal alignment of headings (h1–h6) on each slide.',
 	textAlignment__center: 'Center (default)',
 	textAlignment__left: 'Left',
 	textAlignment__right: 'Right',
 	hideResourceIconsSetting: 'Hide file icons on resource links',
+	hideResourceIconsSetting__description: 'Hides the small file-type icon shown before attachment links.',
 	hideMediaPlayerLinksSetting: 'Hide links next to embedded media',
 	hideMediaPlayerLinksSetting__description: 'Hides redundant links next to embedded audio, video, and PDF players. Also hides resource links when printing.',
 };
