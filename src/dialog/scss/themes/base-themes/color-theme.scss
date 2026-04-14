@@ -49,8 +49,8 @@
 			color: $fg-color;
 		}
 
-		$code-lightness: color.lightness(color.invert($fg-color, $weight: 20%));
-		$base-hl-code-color: hsl(color.hue($bg-color), 70%, $code-lightness);
+		$code-lightness: color.channel(color.invert($fg-color, $weight: 20%), "lightness", $space: hsl);
+		$base-hl-code-color: hsl(color.channel($bg-color, "hue", $space: hsl), 70%, $code-lightness);
 
 		.hljs-tag,
 		.hljs-keyword,
